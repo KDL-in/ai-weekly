@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 周刊 2026-W47</title>
+  <style>
+:root {
+  --bg-page: #faf9f6;
+  --bg-card: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-body: #333333;
+  --text-muted: #888888;
+  --border-strong: #1a1a1a;
+  --border-subtle: #e5e5e0;
+  --accent-red: #c53030;
+  --accent-red-bg: #fff5f5;
+  --accent-insight: #5a9ba5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'PingFang SC', Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text-body);
+  background: var(--bg-page);
+}
+a { color: var(--accent-insight); }
+.layout {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+h1, h2, h3 {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  color: var(--text-primary);
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--accent-red);
+}
+.card--readonly { border-left-color: var(--accent-insight); }
+.badge {
+  font-size: 0.75rem;
+  background: var(--accent-red-bg);
+  color: var(--accent-red);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.insight {
+  border-left: 3px solid var(--accent-insight);
+  padding-left: 1rem;
+  margin: 1rem 0;
+}
+.insight-label {
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--accent-insight);
+}
+.meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.75rem;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.card-head h3 {
+  margin: 0;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.card-summary { margin-top: 0.75rem; line-height: 1.6; }
+.source-type-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.source-type-icon__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 6px;
+}
+.source-type-icon--rss .source-type-icon__glyph { background: #fff4e6; color: #c05621; }
+.source-type-icon--youtube .source-type-icon__glyph { background: #fff5f5; color: #c53030; }
+.source-type-icon--unknown .source-type-icon__glyph { background: #f0f4f8; color: var(--text-muted); }
+.item-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.item-title__zh {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.item-title__en {
+  font-family: Inter, 'PingFang SC', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.item-title--single {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.review-page__toolbar { margin-bottom: 0.5rem; }
+.review-view-toggle {
+  display: inline-flex;
+  margin: 0.75rem 0 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.review-view-toggle__btn {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  background: transparent;
+  font-family: Inter, 'PingFang SC', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.review-view-toggle__btn + .review-view-toggle__btn {
+  border-left: 1px solid var(--border-strong);
+}
+.review-view-toggle__btn.is-active {
+  background: var(--text-primary);
+  color: #fff;
+  font-weight: 500;
+}
+.review-view-toggle__btn:hover:not(.is-active) { background: #ebebea; }
+.issue-masthead {
+  text-align: center;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 0;
+}
+.issue-masthead__label {
+  margin: 0;
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.issue-masthead__range {
+  margin: 0.35rem 0 0;
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+.category-nav-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  background: #f5f5f3;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+.category-nav {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.category-nav--scroll { flex-wrap: nowrap; }
+.category-nav__item {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.85rem;
+  border: none;
+  background: transparent;
+  font-family: Inter, 'PingFang SC', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-body);
+  cursor: pointer;
+  white-space: nowrap;
+  border-right: 1px solid var(--border-subtle);
+}
+.category-nav__item:last-of-type { border-right: none; }
+.category-nav__item:hover { color: var(--text-primary); }
+.category-nav__item.is-active {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.category-nav__label {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.category-nav__count {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.category-nav-select {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+.category-nav-select select {
+  width: auto;
+  min-width: 8rem;
+  max-width: 14rem;
+  font-size: 0.8125rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  font: inherit;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.review-section { margin-bottom: 2rem; }
+.review-section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.25rem 0 0.5rem;
+}
+.review-section__title {
+  margin: 0;
+  font-family: Inter, 'PingFang SC', system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.review-section__count {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.review-section__rule {
+  height: 1px;
+  background: var(--border-strong);
+  margin-bottom: 0.75rem;
+}
+.empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 0;
+  font-size: 0.875rem;
+}
+.site-nav a { color: var(--text-muted); text-decoration: none; }
+.site-nav a:hover { color: var(--accent-insight); }
+.site-nav__brand {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+.site-nav__links { display: flex; gap: 1rem; }
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <a class="site-nav__brand" href="/ai-weekly/">AI 周刊</a>
+  <div class="site-nav__links">
+    <a href="/ai-weekly/">全部期次</a>
+    <a href="/ai-weekly/feed.xml">RSS</a>
+  </div>
+</nav>
+
+  <div class="layout review-page" id="app"></div>
+  <script>window.__ISSUE_DATA__ = {"week_label": "2026-W47", "since": "2026-11-16T00:00:00+08:00", "until": "2026-11-23T00:00:00+08:00", "items": [{"id": 336, "category": "观点与评论", "title_zh": "最优秀的营销人员对AI过敏", "summary": "前Wispr Flow内容负责人Hector Serrano认为，最优秀的营销人员对AI持排斥态度。该观点出自Lenny's Podcast短视频片段，但视频仅有简介、未获取到字幕，具体论证过程和背景信息不足，需人工补充完整内容。", "highlights": ["提出‘最好的营销人员对AI过敏’这一反直觉观点", "观点来自前Wispr Flow内容负责人Hector Serrano", "内容为短视频片段，缺乏完整论证，需进一步补充"], "badge": null, "title": "The Best Marketers Are Allergic To AI", "url": "https://www.youtube.com/shorts/52zX-vp0Ags", "author": "Lenny's Podcast", "published_at": "2026-11-22T23:00:27", "source_name": "Lenny's Podcast", "source_type": "youtube"}, {"id": 337, "category": "研究与论文", "title_zh": "困惑度与智能", "summary": "OpenAI 在其官方博客中探讨了困惑度（perplexity）作为衡量 AI 模型进展的指标，并分析其为何可能帮助开发者建立评估新兴能力的共享方法。文章指出，困惑度长期以来是语言模型训练中的核心指标，能够反映模型对文本的预测能力。随着模型能力不断扩展，单一指标已不足以全面评估智能水平，但困惑度仍可作为基础性度量，为不同模型之间的比较提供共同参照。OpenAI 呼吁业界在评估新兴能力时，结合困惑度与其他多维指标，以形成更科学、可复现的评估体系。", "highlights": ["阐释困惑度作为 AI 模型基础评估指标的意义", "提出结合困惑度与其他指标评估新兴能力的思路", "倡导业界建立共享的模型能力评估方法"], "badge": null, "title": "Perplexity and Intelligence", "url": "https://openai.com/index/perplexity-and-intelligence", "author": "OpenAI Blog", "published_at": "2026-11-22T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 338, "category": "工程与实践", "title_zh": "精选样式样本", "summary": "Simon Willison 因不满 HTML select 元素在不同浏览器中默认样式不一致、且在 Chrome 中尤其丑陋，使用 Claude Fable 5.2 构建了一个展示页面，系统呈现 select 框所有可样式化的方式，便于在桌面和移动端浏览器中截图对比。经过实验，他总结出一套自认为最佳的 CSS 方案：通过 appearance:none 移除原生外观，自定义内边距、边框、圆角，并使用内联 SVG 数据 URI 作为下拉箭头背景，实现跨浏览器一致的视觉效果。文章附带了该样式在三种浏览器中的渲染效果截图，并标注了 tools、css、html 等标签。", "highlights": ["用 Claude Fable 5.2 自动生成 select 样式展示页面", "提供了一套完整的跨浏览器 select 自定义 CSS 方案", "使用内联 SVG data URI 替代原生下拉箭头，保证视觉一致性"], "badge": null, "title": "Select Styling Specimens", "url": "https://simonwillison.net/2026/Nov/22/select-styling/", "author": "Simon Willison", "published_at": "2026-11-22T19:45:06", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 339, "category": "观点与评论", "title_zh": "为何“人人都是构建者”行不通 | 与谢里夫·曼苏尔的一次现实审视", "summary": "本期节目邀请 Atlassian AI 与产品工艺负责人 Sherif Mansour，探讨 AI 时代产品经理角色的演变。Mansour 认为 PM 的首要任务是构建“共享大脑”，填补团队上下文空白，而非单纯做决策。他提出 PM 能力三角模型：艺术家、科学家与总经理，并说明如何用于招聘与校准。针对“人人都是构建者”的说法，他指出 AI 提升了执行吞吐量，但方向判断成为新瓶颈，PM 需求反而增长。Atlassian 的 AI 构建者实验显示，初级人才在 AI 辅助下价值提升，公司因此加大初级岗位招聘。他还讨论了新晋 PM 经理的常见错误、与愿景型创始人协作的方法，以及“先叠加 AI”作为产品策略的合理性。", "highlights": ["PM 的首要任务是构建‘共享大脑’，填补上下文空白而非单纯做决策", "提出 PM 能力三角：艺术家、科学家与总经理，用于招聘与人才校准", "AI 时代吞吐量不再是瓶颈，方向判断成为 PM 的核心价值"], "badge": null, "title": "Why “everyone’s a builder” isn’t working | A reality check with Sherif Mansour", "url": "https://www.youtube.com/watch?v=hRtmV1mCBSE", "author": "Lenny's Podcast", "published_at": "2026-11-22T13:30:32", "source_name": "Lenny's Podcast", "source_type": "youtube"}, {"id": 340, "category": "观点与评论", "title_zh": "AI实验室应先解决安全问题再推进研究——保罗·克里斯蒂亚诺", "summary": "《AI Labs Should Stop Advancing Until They Fix Security - Paul Christiano》— 视频简介与字幕均过短或缺失，请人工补充要点。", "highlights": [], "badge": null, "title": "AI Labs Should Stop Advancing Until They Fix Security - Paul Christiano", "url": "https://www.youtube.com/shorts/Ru0l6G5oq7U", "author": "Dwarkesh Patel", "published_at": "2026-11-21T01:17:53", "source_name": "Dwarkesh Patel", "source_type": "youtube"}, {"id": 341, "category": "工程与实践", "title_zh": "Muru：Graham Dumpleton 的 AI 辅助 Rust 服务器", "summary": "Graham Dumpleton 是 mod_wsgi 的创始人，20 年来一直致力于为 Python Web 应用提供理想的生产环境服务方案。Muru 是他新开发的 AI 辅助 Rust 服务器，旨在为 ASGI 和 WSGI Python 应用提供开发和生产环境下的最佳工具。Dumpleton 延续了他在 wrapture 项目中的做法，将开发过程以极其详细的系列文章形式公开，三周内发布了 18 篇技术文章，涵盖 worker 架构、HTTPS 开发环境、WSGI/ASGI 共存、Kubernetes 集成、自动扩缩容、零实例伸缩、调度覆盖、页面工具栏与追踪等主题。其中《AI as a lifestyle choice》一文尤为值得关注，作者坦言 AI 承担了大量表面工作，但判断什么还不够好仍取决于他本人，20 年 mod_wsgi 的试错经验在此过程中发挥了关键作用。", "highlights": ["mod_wsgi 作者 Graham Dumpleton 时隔 20 年推出新一代 Python 应用服务器 Muru", "三周内连续发布 18 篇深度技术文章，完整记录 AI 辅助开发过程", "覆盖 Kubernetes 原生集成、自动扩缩容、零实例伸缩、内置调试工具栏等生产级特性"], "badge": null, "title": "Muru", "url": "https://simonwillison.net/2026/Nov/21/muru/", "author": "Simon Willison", "published_at": "2026-11-21T23:56:28", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 342, "category": "产品与工具", "title_zh": "Wispr Flow 的 UGC 模式精妙之处", "summary": "本视频为 Lenny's Podcast 的短片，聚焦 Wispr Flow 的用户生成内容（UGC）运营模式。前内容负责人 Herctor Serrano 分享了该模式的核心成效：部分创作者通过参与 Wispr Flow 的 UGC 计划，月收入可达 13,000 美元。视频简介未提供更多细节，但可看出 Wispr Flow 通过激励创作者产出内容，构建了高效的 UGC 引擎，以推动产品增长与品牌传播。由于缺少完整字幕，具体运营机制、分成方式及案例细节尚需人工补充。", "highlights": ["Wispr Flow 的 UGC 模式让部分创作者月入 13,000 美元", "前内容负责人 Herctor Serrano 分享内部经验", "展示 UGC 作为产品增长引擎的潜力"], "badge": null, "title": "The Genius Of Wispr Flow's UGC Model", "url": "https://www.youtube.com/shorts/c41UFN4GXRY", "author": "Lenny's Podcast", "published_at": "2026-11-21T16:00:09", "source_name": "Lenny's Podcast", "source_type": "youtube"}, {"id": 343, "category": "产品与工具", "title_zh": "使用 ChatGPT 的一个被低估的方式：找医生", "summary": "OpenAI 官方短视频分享了一个被低估的 ChatGPT 用法：帮助寻找合适的医生。视频中，Magan Chin 介绍她如何利用 ChatGPT 查找附近评价较高的医生，以便进行年度体检。该视频仅提供简介，未获取到字幕，具体操作步骤和提示词细节尚不明确，需人工补充完整内容。", "highlights": ["用 ChatGPT 查找附近高评分医生", "适用于年度体检等日常医疗需求", "来自 OpenAI 官方渠道的实用技巧分享"], "badge": null, "title": "An underrated way to use ChatGPT: Finding a doctor", "url": "https://www.youtube.com/shorts/X19Q12hmRjY", "author": "OpenAI", "published_at": "2026-11-20T17:22:23", "source_name": "OpenAI", "source_type": "youtube"}, {"id": 344, "category": "观点与评论", "title_zh": "理解氛围其实是一种能力", "summary": "本视频为 Lenny's Podcast 的短视频片段，邀请 Gemini 产品负责人 Tulsee Doshi 探讨产品经理的一项隐性技能——理解“vibes”（氛围/感觉）。简介指出这是一项不会出现在任何职位描述中的 PM 技能，暗示该能力难以量化但至关重要。由于仅获取到视频简介，未获得字幕全文，无法提炼具体讲解要点与案例，需人工补充完整内容。", "highlights": ["邀请 Gemini 产品负责人 Tulsee Doshi 分享产品管理经验", "聚焦“理解 vibes”这一非典型、难以量化的 PM 技能", "强调该技能不会出现在任何职位描述中"], "badge": null, "title": "Understanding vibes is actually a skill", "url": "https://www.youtube.com/shorts/HiDkG7MYSgg", "author": "Lenny's Podcast", "published_at": "2026-11-20T23:00:13", "source_name": "Lenny's Podcast", "source_type": "youtube"}, {"id": 345, "category": "研究与论文", "title_zh": "对抗性蒸馏的防御方法", "summary": "OpenAI发布博客文章，介绍其针对对抗性蒸馏的分层防御方法。该方法结合模型训练、安全防护、检测与执法等多种手段，旨在防止他人通过蒸馏技术提取模型能力。文章阐述了OpenAI在保护专有模型不被恶意复制或能力提取方面所采取的综合策略，涉及技术层面与政策执行层面的多重措施。", "highlights": ["提出分层防御框架，综合训练、防护、检测与执法手段", "针对对抗性蒸馏这一能力提取威胁进行系统性应对", "展示OpenAI在模型知识产权保护方面的技术实践"], "badge": null, "title": "Combatting adversarial distillation", "url": "https://openai.com/index/combatting-adversarial-distillation", "author": "OpenAI Blog", "published_at": "2026-11-20T10:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 346, "category": "观点与评论", "title_zh": "引用 Levent Alpöge：与 Claude 合作发现黎曼猜想证明", "summary": "数学家 Levent Alpöge 声称，在与 Anthropic 的 Claude 合作过程中，发现了一个黎曼猜想的证明，且该方法可扩展至广义黎曼猜想，并有望进一步解决扩展黎曼猜想。他表示相关论证已在无假设条件下完成形式化。Alpöge 形容这一进展令他惊叹，认为这不仅是个人研究方向的终结，更预示着科学领域某种更重大变革的开端。他还特别描述了 Claude 在接近终点时的表现，称其'飞翔、舞动、闪耀'，远超自己的步伐。该声明以个人备注形式发布，尚未经过同行评议，需谨慎看待其数学严谨性与可验证性。", "highlights": ["数学家声称与 Claude 合作发现黎曼猜想证明", "方法可扩展至广义黎曼猜想，并有望触及扩展黎曼猜想", "作者用'飞翔、舞动、闪耀'形容 Claude 在关键阶段的表现"], "badge": null, "title": "Quoting Levent Alpöge", "url": "https://simonwillison.net/2026/Nov/20/levent-alpoge/", "author": "Simon Willison", "published_at": "2026-11-20T16:30:48", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 347, "category": "模型与能力", "title_zh": null, "summary": "Simon Willison 发布了 llm-gemini 0.38.1 版本更新。此前他在向插件添加 Gemini 4 Hydrogen 和 Gemini 4 Neon 模型时，遗漏了这两个模型额外支持的 xhigh 推理级别，而 Gemini 4 Carbon 仅支持 low、medium 和 high 三个级别。本次小版本更新修复了这一问题。作者指出，Hydrogen 模型的 xhigh 设置效果显著：在 high 级别下，Hydrogen 使用了 5,311 个输出 token，花费 3.99 美分；而在 xhigh 级别下，同一模型使用了 31,477 个输出 token，花费 23.61 美分，生成的骑自行车的鹈鹕图像质量可与 Gemini 4 Neon 相媲美。Willison 还更新了他的 Gemini 4 对比表格以反映这一差异。", "highlights": ["修复了 Gemini 4 Hydrogen 和 Neon 模型缺失 xhigh 推理级别的问题", "xhigh 设置使 Hydrogen 输出 token 从 5,311 增至 31,477，成本从 3.99 美分升至 23.61 美分", "Hydrogen 在 xhigh 级别生成的图像质量可与 Gemini 4 Neon 竞争"], "badge": null, "title": "llm-gemini 0.38.1", "url": "https://simonwillison.net/2026/Nov/20/llm-gemini/", "author": "Simon Willison", "published_at": "2026-11-20T03:01:57", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 348, "category": "观点与评论", "title_zh": "代币欺诈已经到来，而且情况很糟糕", "summary": "Simon Willison 介绍了 Claire Vo 的 ChatPRD 平台遭遇的大规模代币欺诈问题。ChatPRD 是一个帮助产品经理将想法转化为规格说明的 AI 平台，自 GPT-4 时代上线以来一直公开运营。Claire 在视频中描述了滥用免费试用的群体，他们不仅获取免费 AI 使用额度，还转售代币或在 ChatPRD 智能体之上运营商业项目。例如有人通过循环注册免费试用和促销码，将流量隧道至 ChatPRD 的智能体，用于构建 Roblox 和 Fortnite 地图。Claire 还发现欺诈者常用骑自行车的鹈鹕 SVG 提示词来探测底层模型的身份特征。面对此类滥用，Claire 决定完全终止免费试用，Willison 认为这虽然遗憾但可能是正确的选择。", "highlights": ["ChatPRD 平台遭遇系统性代币欺诈，滥用者通过循环免费试用转售代币或搭建商业服务", "欺诈者使用骑自行车的鹈鹕 SVG 提示词来探测底层模型家族的身份特征", "Claire Vo 决定彻底取消免费试用，反映出 AI 产品在免费策略与滥用防护之间的困境"], "badge": null, "title": "Token fraud is here and it’s BAD (YouTube)", "url": "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/", "author": "Simon Willison", "published_at": "2026-11-20T02:49:57", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 349, "category": "模型与能力", "title_zh": "Hebbia 在金融研究中借助 GPT-6 Astra 取得改进", "summary": "OpenAI 博客介绍了 Hebbia 对 GPT-6 Astra 的预发布评估情况。Hebbia 将 GPT-6 Astra 应用于金融研究场景，测试结果显示该模型在来源覆盖、引用相关性和呈现质量方面均有提升。文章简要说明了评估背景与主要发现，但未提供具体数据或详细方法，整体内容较为概括，需人工补充更多细节以完善信息。", "highlights": ["Hebbia 在金融研究场景中测试 GPT-6 Astra", "来源覆盖率有所提升", "引用相关性和呈现质量获得改善"], "badge": null, "title": "Hebbia sees improvements in financial research with GPT-6 Astra", "url": "https://openai.com/business/customer-stories/hebbia", "author": "OpenAI Blog", "published_at": "2026-11-20T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 350, "category": "研究与论文", "title_zh": "AI能否帮助科学家识别有前景的候选药物？", "summary": "OpenAI 发布 MedChemBench，一个用于评估 AI 模型在早期药物发现中能力的基准。该基准重点考察模型解读分子结构、基于实验证据进行推理以及筛选候选化合物的能力。文章介绍了这一评估框架的背景与目的，旨在衡量当前 AI 系统在药物化学关键决策环节的表现，为 AI 辅助药物研发提供标准化测试依据。", "highlights": ["发布 MedChemBench 基准，专门评估 AI 在早期药物发现中的表现", "聚焦分子结构解读、实验证据推理和候选化合物筛选三项核心能力", "为 AI 辅助药物研发提供标准化评估框架"], "badge": null, "title": "Can AI help scientists identify promising drug candidates?", "url": "https://openai.com/index/introducing-medchembench", "author": "OpenAI Blog", "published_at": "2026-11-20T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 351, "category": "工程与实践", "title_zh": "OpenAI 如何通过 Performance Factory 保持 ChatGPT 高速运行", "summary": "OpenAI 介绍了其内部构建的 Performance Factory 系统，这是一套由 Codex 驱动的工作流体系，用于自动发现并修复性能问题，从而帮助 ChatGPT 保持快速响应。文章说明了该系统如何利用 AI 辅助代码分析与优化，持续监控服务性能，定位瓶颈并实施修复，体现了 OpenAI 在工程基础设施中应用自身 AI 能力来保障大规模在线服务质量的实践。", "highlights": ["Performance Factory 是一套由 Codex 驱动的自动化性能优化工作流", "系统可持续发现并修复 ChatGPT 的性能问题", "展示了 OpenAI 将自身 AI 能力应用于工程基础设施的实践"], "badge": null, "title": "How OpenAI’s Performance Factory keeps ChatGPT fast", "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast", "author": "OpenAI Blog", "published_at": "2026-11-19T08:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 352, "category": "产品与工具", "title_zh": "部署 Daybreak Red", "summary": "OpenAI 官方博客发布了一篇面向企业安全团队的参考架构指南，介绍如何部署其安全调查智能体 Daybreak Red。文章涵盖监督式安全调查的完整部署流程，包括安全控制措施、初始设置步骤以及持续监控方案，旨在帮助企业安全团队在受控环境中利用该工具开展威胁调查与安全分析工作。", "highlights": ["提供监督式安全调查的完整参考架构", "涵盖安全控制、设置与监控三大部署环节", "面向企业安全团队的实际落地指南"], "badge": null, "title": "Deploying Daybreak Red", "url": "https://openai.com/business/learn/deploying-daybreak-red", "author": "OpenAI Blog", "published_at": "2026-11-19T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 353, "category": "产品与工具", "title_zh": "PR扫描功能演示", "summary": "OpenAI发布了一段演示视频，展示PR扫描功能在实际拉取请求工作流中的应用。视频中，演示者逐步讲解如何查看扫描结果，并展示该功能如何帮助开发者在代码合并前识别潜在问题。PR扫描是OpenAI面向企业用户提供的代码审查辅助工具，旨在提升代码质量和开发效率。", "highlights": ["演示PR扫描在拉取请求工作流中的实际操作", "展示如何查看和解读扫描结果", "面向企业开发者的代码审查辅助功能"], "badge": null, "title": "See PR scans in action", "url": "https://openai.com/business/learn/pr-scans-demo", "author": "OpenAI Blog", "published_at": "2026-11-19T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 354, "category": "工程与实践", "title_zh": "PostgreSQL 19 发布", "summary": "PostgreSQL 19 于 2026 年 11 月发布，比往年推迟约两个月，主要原因是团队需要处理大量由 AI 报告的安全漏洞问题。本次发布中最受关注的新特性是新增的 WAIT FOR LSN 命令，它为读写分离场景提供了“读己之写”一致性保障。在备库上，会话可以通过 WAIT FOR LSN 等待备库重放到指定的 WAL 日志序列号后再执行查询，从而确保应用能读到刚在主库写入的数据。实际用法是：写入后获取 pg_current_wal_insert_lsn() 返回的 LSN 值，将其保存在会话或签名 cookie 中，后续请求在备库上先执行 WAIT FOR LSN 再查询。该命令支持可选的超时参数，超时未追上会报错。作者指出这一模式最早见于 Wikipedia 的 MediaWiki，其针对 MySQL 复制手工实现了类似机制，使用 WAIT_FOR_EXECUTED_GTID_SET() 或 SOURCE_POS_WAIT() 等待从库追平 binlog 位置。", "highlights": ["PostgreSQL 19 因 AI 报告的安全漏洞处理而推迟两个月发布", "新增 WAIT FOR LSN 命令实现备库读己之写一致性", "该模式与 Wikipedia/MediaWiki 针对 MySQL 复制的实践一脉相承"], "badge": null, "title": "PostgreSQL 19 Released", "url": "https://simonwillison.net/2026/Nov/19/postgresql-19/", "author": "Simon Willison", "published_at": "2026-11-19T20:43:57", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 355, "category": "产品与工具", "title_zh": "探索 Codex 安全插件", "summary": "OpenAI 发布了一篇关于 Codex 安全插件的演示文章，通过视频展示了该插件的完整工作流程，包括从初始设置到查看记录中显示的结果。文章面向企业用户，旨在帮助开发者了解如何利用该插件增强代码安全性审查能力。", "highlights": ["官方演示 Codex 安全插件的完整使用流程", "涵盖从入门设置到结果审查的各个环节", "面向企业场景，聚焦代码安全审查"], "badge": null, "title": "Explore the Codex Security Plugin", "url": "https://openai.com/business/learn/codex-security-plugin-demo", "author": "OpenAI Blog", "published_at": "2026-11-19T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 356, "category": "产品与工具", "title_zh": "Daybreak Blue 入门指南", "summary": "OpenAI 发布了一段演示视频，介绍其企业级产品 Daybreak Blue 的入门流程。视频展示了新用户从初始设置到正式使用的完整操作步骤，包括账户配置、界面导航和基础功能启用等关键环节，旨在帮助用户快速熟悉产品并顺利开始使用。该内容主要面向企业客户，强调上手体验的简洁性。", "highlights": ["官方演示 Daybreak Blue 的完整入门流程", "重点展示初始设置体验与操作步骤", "面向企业用户，帮助快速上手使用"], "badge": null, "title": "Get started with Daybreak Blue", "url": "https://openai.com/business/learn/daybreak-blue-onboarding-demo", "author": "OpenAI Blog", "published_at": "2026-11-19T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 357, "category": "观点与评论", "title_zh": "黑客入侵OpenAI代码与Anthropic Slack事件——Paul Christiano", "summary": "《How Hackers Got Into OpenAI’s Code and Anthropic’s Slack - Paul Christiano》— 视频简介与字幕均过短或缺失，请人工补充要点。", "highlights": [], "badge": null, "title": "How Hackers Got Into OpenAI’s Code and Anthropic’s Slack - Paul Christiano", "url": "https://www.youtube.com/shorts/-PQpJAdp7gw", "author": "Dwarkesh Patel", "published_at": "2026-11-18T17:00:30", "source_name": "Dwarkesh Patel", "source_type": "youtube"}, {"id": 358, "category": "模型与能力", "title_zh": null, "summary": "Simon Willison 发布了 llm-gemini 0.38 版本，并讨论了 Google 新推出的 Gemini 4 Neon 模型。他指出 Gemini 4 系列的定价体系令人困惑：此前 Hydrogen、Argon、Carbon 三款模型中 Argon 与 Carbon 同价，Hydrogen 为四分之三价格，但 12 月 1 日折扣结束后 Carbon 将翻倍。Neon 的发布公告完全忽略了 Argon 的存在，新的产品线从高到低为 Carbon、Neon、Hydrogen，但由于 Carbon 目前半价，Neon 实际成为当前最贵的模型。作者用骑自行车的鹈鹕测试图对比了 Neon 在低、中、高三档推理水平下的表现，结果显示 Neon 优于 Hydrogen 但不及 Carbon。他还用 Google Antigravity 对 Neon 的 extra 推理档位进行了 Three.js 动画生成测试。", "highlights": ["Gemini 4 Neon 发布后产品线定价更加混乱，公告完全忽略 Argon 的存在", "当前实际价格排序为 Neon 最贵，12 月 1 日 Carbon 翻倍后才会恢复合理顺序", "作者用鹈鹕测试图对比了 Neon 三档推理水平，并测试了 Three.js 动画生成能力"], "badge": null, "title": "llm-gemini 0.38", "url": "https://simonwillison.net/2026/Nov/18/llm-gemini/", "author": "Simon Willison", "published_at": "2026-11-18T23:59:20", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 359, "category": "产品与工具", "title_zh": null, "summary": "Simon Willison 发布了 datasette-arrows 0.1a0 插件，该插件利用 Datasette 1.0a43 新增的流式导出格式能力，为 Datasette 添加了 Apache Arrow 流式格式的导出支持。Datasette 核心此前已支持 CSV 和 TSV 的流式导出，能够在无需将全部数据加载到内存的情况下导出数百万行数据。新的 register_output_renderer() 插件钩子使其他格式也能实现同样的流式导出模式。该插件由 Claude Fable 5.2 建议采用 Apache Arrow 流式格式并几乎一次性构建完成。安装插件后，导出对话框会新增 Arrow 选项。作者还提到，当前最新发布版本尚未将 Arrow 等流式格式与 TSV、CSV 归入\"表格全部行\"分组，该改进将在下一个 alpha 版本中推出。", "highlights": ["利用 Datasette 1.0a43 新增的流式导出插件钩子实现 Apache Arrow 格式导出", "支持百万级数据流式导出，无需全部加载到内存", "插件由 Claude Fable 5.2 辅助构建，几乎一次性完成"], "badge": null, "title": "datasette-arrows 0.1a0", "url": "https://simonwillison.net/2026/Nov/18/datasette-arrows/", "author": "Simon Willison", "published_at": "2026-11-18T17:09:59", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 360, "category": "观点与评论", "title_zh": "Daniel Stenberg谈AI代理将curl重写为Rust的现状", "summary": "curl创始人Daniel Stenberg在评论中指出，在AI编码代理将18.5万行C代码转换为34万行Rust代码的三周多时间里，curl官方项目实际合并了300多个提交，包含约200个bug修复和若干漏洞修复，而这些修复在AI生成的Rust重写版本中均不存在。Stenberg质疑这些克隆项目能否跟上官方项目的维护节奏，暗示AI驱动的代码移植在安全性和正确性方面存在明显短板。该评论由Simon Willison转载，涉及AI编码代理、Rust重写、安全漏洞等话题。", "highlights": ["AI代理三周内将18.5万行C代码转为34万行Rust代码", "同期curl官方项目完成200多个bug修复和多个漏洞修复", "Stenberg质疑AI生成的Rust克隆能否跟上官方维护节奏"], "badge": null, "title": "Quoting Daniel Stenberg", "url": "https://simonwillison.net/2026/Nov/18/daniel-stenberg/", "author": "Simon Willison", "published_at": "2026-11-18T15:58:27", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 361, "category": "观点与评论", "title_zh": "我们离治愈癌症和心脏病还有多远？", "summary": "本视频为 No Priors 频道对 Isomorphic Labs 总裁 Max Jaderberg 的简短访谈片段。Jaderberg 分享了他对人工智能驱动药物研发的预期，认为未来五年内大多数癌症有望变得可治疗。视频仅提供简介，未获取到完整字幕，具体论述细节与支撑数据需人工补充。", "highlights": ["Isomorphic Labs 总裁 Max Jaderberg 展望 AI 药物研发前景", "预计五年内大多数癌症可实现可治疗", "涉及癌症与心脏病等重大疾病的治疗进展"], "badge": null, "title": "How Close Are We to Treating Cancer and Heart Disease?", "url": "https://www.youtube.com/shorts/KBdrDLKsW5w", "author": "No Priors: AI, Machine Learning, Tech, & Startups", "published_at": "2026-11-18T14:37:46", "source_name": "No Priors: AI, Machine Learning, Tech, & Startups", "source_type": "youtube"}, {"id": 362, "category": "观点与评论", "title_zh": "沉默的共识", "summary": "OpenAI战略未来负责人Dean Ball撰文探讨了能力更强的AI将如何重塑社会，以及人们如何在制度层面保持控制权。文章围绕AI发展与社会治理之间的张力展开，分析在技术快速演进的背景下，公众、机构与决策者之间可能形成的隐性共识及其影响。作者强调，面对日益强大的AI系统，社会需要主动思考如何维护人类对核心制度的掌控，而非被动接受技术带来的改变。", "highlights": ["OpenAI战略未来负责人Dean Ball撰文，视角来自AI前沿机构内部", "聚焦AI能力提升对社会制度与人类控制权的深层影响", "提出'沉默的共识'概念，探讨技术演进中的隐性社会契约"], "badge": null, "title": "The Silent Consensus", "url": "https://openai.com/index/the-silent-consensus", "author": "OpenAI Blog", "published_at": "2026-11-18T10:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 363, "category": "产品与工具", "title_zh": "深入 Codex 沙箱", "summary": "OpenAI 官方博客介绍了 Codex 在用户机器上运行命令时的沙箱机制。Codex 通过沙箱在 macOS、Linux 和 Windows 上执行操作，同时强制执行用户控制的文件系统和网络限制。文章展示了沙箱如何隔离 Codex 的执行环境，确保其在受限权限下运行，防止未经授权的文件访问或网络通信，从而提升安全性和用户对 AI 编程助手的信任。", "highlights": ["跨平台沙箱：覆盖 macOS、Linux 和 Windows 三大操作系统", "用户可控限制：文件系统和网络访问权限由用户设定", "安全执行：在受限环境中运行命令，防止越权操作"], "badge": null, "title": "Inside the Codex sandbox", "url": "https://openai.com/index/inside-the-codex-sandbox", "author": "OpenAI Blog", "published_at": "2026-11-18T08:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 364, "category": "行业与政策", "title_zh": "住友生命领导层如何推动团队采用ChatGPT Enterprise", "summary": "OpenAI官方博客介绍了日本住友生命保险公司采用ChatGPT Enterprise的案例。该公司将ChatGPT Enterprise用于研究保险公司、准备提案以及编写投资分析代码等场景。值得注意的是，住友生命的高管团队率先使用该工具，这一自上而下的示范效应有效推动了企业内部的广泛采用。文章展示了大型传统金融机构在引入生成式AI时的实际落地路径，强调了领导层参与对组织级AI采纳的关键作用。", "highlights": ["住友生命将ChatGPT Enterprise应用于保险研究、提案准备和投资分析代码编写", "高管率先使用形成示范效应，带动组织内部采用", "为传统金融企业落地生成式AI提供了可参考的实践案例"], "badge": null, "title": "How Sumitomo Life’s leaders helped teams adopt ChatGPT Enterprise", "url": "https://openai.com/business/customer-stories/sumitomo-life", "author": "OpenAI Blog", "published_at": "2026-11-18T08:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 365, "category": "研究与论文", "title_zh": "研究加速：参差不齐的前沿", "summary": "OpenAI 发布博客文章，探讨编码智能体如何加速 AI 研究进程。文章指出，当前编码智能体在 AI 研究任务中的表现呈现“参差不齐的前沿”特征：在某些任务上表现优异，能显著提升研究效率，但在另一些任务上仍存在明显不足。OpenAI 通过量化评估展示了这种不均衡性，并讨论了这一现象对递归自我改进的启示。文章认为，理解编码智能体能力的边界与分布，对于预判 AI 加速自身研究的潜力与节奏具有重要意义。", "highlights": ["OpenAI 量化评估编码智能体对 AI 研究的加速效果", "提出“参差不齐的前沿”概念描述智能体能力的不均衡分布", "探讨该现象对递归自我改进的深层含义"], "badge": null, "title": "Research acceleration: The jagged frontier", "url": "https://openai.com/index/research-acceleration-jagged-frontier", "author": "OpenAI Blog", "published_at": "2026-11-18T08:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 366, "category": "行业与政策", "title_zh": "管理前沿AI风险：从训练到部署", "summary": "OpenAI在其官方博客中介绍了如何管理前沿AI模型从训练到部署全流程的风险。文章涵盖模型对齐、沙箱隔离、安全防护拦截以及持续监控等关键措施，旨在降低先进AI系统可能带来的潜在危害。OpenAI强调通过多层次的安全机制，在模型开发、测试和上线各阶段实施风险管控，确保前沿AI技术在可控范围内发展。", "highlights": ["系统梳理了从训练到部署的全流程风险管理框架", "涵盖模型对齐、沙箱隔离、防护拦截和监控等具体措施", "来自OpenAI官方博客，具有行业参考价值"], "badge": null, "title": "Managing frontier AI risk: From training to deployment", "url": "https://openai.com/index/managing-frontier-ai-risk", "author": "OpenAI Blog", "published_at": "2026-11-18T06:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 367, "category": "模型与能力", "title_zh": "OpenAI 模型推进芯片设计", "summary": "OpenAI 发布博客，介绍其模型在芯片设计领域的应用进展。文章称，OpenAI 模型对 Jalapeño 硅片中使用的电路进行了优化，并改进了 RISC-V 核心设计，展示了 GPT-6 Astra 在 AI 辅助芯片设计方面的能力提升。该工作表明大语言模型正被尝试应用于硬件设计流程中的电路优化与处理器核心改进等环节，为芯片设计自动化提供了新的探索方向。", "highlights": ["OpenAI 模型优化了 Jalapeño 硅片中的电路设计", "改进了 RISC-V 核心设计", "展示了 GPT-6 Astra 在 AI 辅助芯片设计中的进展"], "badge": null, "title": "Advancing chip design with OpenAI models", "url": "https://openai.com/index/advancing-chip-design-with-our-models", "author": "OpenAI Blog", "published_at": "2026-11-18T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 368, "category": "行业与政策", "title_zh": "费加罗集团与OpenAI合作，将《费加罗报》新闻内容引入ChatGPT", "summary": "费加罗集团（Le Groupe Figaro）与OpenAI宣布达成合作伙伴关系，将《费加罗报》的新闻内容以摘要和节选的形式引入ChatGPT，并附上原文链接。此次合作旨在让ChatGPT用户能够接触到法国主流媒体的优质新闻内容，同时为《费加罗报》带来更广泛的读者覆盖和流量回流。该合作是OpenAI与新闻出版机构系列合作中的又一案例，反映了AI平台与内容创作者之间正在形成的商业协作模式。", "highlights": ["法国主流媒体《费加罗报》内容将通过摘要和节选形式出现在ChatGPT中", "所有内容均附带原文链接，为媒体网站导流", "延续OpenAI与新闻出版机构建立合作关系的战略方向"], "badge": null, "title": "Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT", "url": "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership", "author": "OpenAI Blog", "published_at": "2026-11-18T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 369, "category": "产品与工具", "title_zh": "ChatGPT 被低估的用法：生活管理", "summary": "OpenAI 官方 Shorts 视频中，研究员 Isa F. 分享了一个 ChatGPT 的实用用法：帮助处理生活琐事。她提到自己会用 ChatGPT 记录细节并安排下次理发时间，展示了 ChatGPT 在日常事务管理中的辅助作用。视频仅提供简介，未获取到字幕，具体操作细节和对话示例尚不明确。", "highlights": ["OpenAI 研究员分享 ChatGPT 的生活管理用法", "用 ChatGPT 记录细节并安排理发时间", "展示 ChatGPT 在日常琐事中的实用价值"], "badge": null, "title": "An underrated way to use ChatGPT: Life admin", "url": "https://www.youtube.com/shorts/2pdF52EVlbM", "author": "OpenAI", "published_at": "2026-11-18T00:06:39", "source_name": "OpenAI", "source_type": "youtube"}, {"id": 370, "category": "观点与评论", "title_zh": "AI 成为专家能有多快？", "summary": "《How Fast Can AI Become an Expert?》— 视频简介与字幕均过短或缺失，请人工补充要点。", "highlights": [], "badge": null, "title": "How Fast Can AI Become an Expert?", "url": "https://www.youtube.com/shorts/o7D3wiHnU4k", "author": "Dwarkesh Patel", "published_at": "2026-11-17T20:39:17", "source_name": "Dwarkesh Patel", "source_type": "youtube"}, {"id": 371, "category": "模型与能力", "title_zh": "OpenAI 发布 GPT-6.2 Astra 与 Sol", "summary": "OpenAI 正式发布 GPT-6.2 系列模型 Astra 和 Sol，宣称在专业输出、编程能力、计算机操作和效率方面均有提升，同时成本更低。新模型将应用于 ChatGPT Work、Codex 和 API 等产品线，旨在为企业和开发者提供更高性价比的 AI 能力。", "highlights": ["发布 GPT-6.2 Astra 和 Sol 两款新模型", "在专业输出、编程、计算机使用和效率方面均有改进", "覆盖 ChatGPT Work、Codex 和 API 多个产品线，成本更低"], "badge": null, "title": "Introducing GPT-6.2 Astra and Sol", "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol", "author": "OpenAI Blog", "published_at": "2026-11-17T17:45:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 372, "category": "工程与实践", "title_zh": "面向编码代理的外部沙箱", "summary": "Simon Willison 与 Prime Radiant 合作探索编码代理的安全沙箱方案，提出“外部沙箱”模式：代理本身运行在沙箱之外，而代理执行的代码在专用沙箱内运行，从而降低本地模型因错误或提示注入攻击造成破坏的风险。项目发布了三个沙箱服务器实现：external-sandbox-v86 通过 WebAssembly 运行 Alpine Linux；external-sandbox-container 使用 Apple Containers；external-sandbox-quicksand 基于微软 Quicksand 库，将 QEMU 和 Alpine Linux 打包进 Python 包。三者提供相同的 localhost API，可配置 Pi、Claude Code 或 Codex 在需要执行代码时调用沙箱。沙箱还包含可选的 HTTP/HTTPS 白名单代理，用于控制代理代码可通信的主机，并提供凭据替换机制，使代理无需接触密钥即可进行认证 API 调用。", "highlights": ["提出外部沙箱模式，将代理与代码执行环境分离以提升安全性", "发布三个基于不同技术栈的沙箱实现，统一提供 localhost API", "内置 HTTP/HTTPS 白名单代理和凭据替换机制，兼顾网络控制与认证安全"], "badge": null, "title": "External sandboxes for coding agents", "url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/", "author": "Simon Willison", "published_at": "2026-11-17T22:52:29", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 373, "category": "产品与工具", "title_zh": "推出面向销售的ChatGPT", "summary": "OpenAI 发布面向销售场景的 ChatGPT 新功能，包括全新的 Sales 插件以及 30 多个新增和扩展的合作伙伴插件。这些插件可帮助销售团队研究潜在客户、准备销售提案、更新 CRM 系统并推进交易流程。该功能旨在将 ChatGPT 的能力更深入地嵌入销售工作流，提升销售效率。", "highlights": ["推出专门的 Sales 插件，面向销售场景优化", "新增及扩展 30 多个合作伙伴插件", "支持潜在客户研究、提案准备和 CRM 更新等核心销售任务"], "badge": null, "title": "Introducing ChatGPT for Sales", "url": "https://openai.com/index/introducing-chatgpt-for-sales", "author": "OpenAI Blog", "published_at": "2026-11-17T08:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 374, "category": "模型与能力", "title_zh": "GPT-6.2 Astra 与 GPT-6.2 Sol", "summary": "OpenAI 发布两款新模型：GPT-6.2 Astra 定位前沿旗舰，面向高难度项目；GPT-6.2 Sol 则主打高效通用，适合日常任务。两者已通过 API 提供，LLM 0.38 版本同步支持。定价方面，Astra 输入 $8/MTok、输出 $40/MTok，较前代降价 20%，缓存价格更是从 $1/百万降至 $0.40/百万，对长时 agent 会话尤为有利；Sol 维持 $2/$10 不变。作者 Simon Willison 用 Codex CLI 对两款模型进行了基准测试，包括将 Yonkers 变形为机甲并踩踏曼哈顿等地的 Three.js 动画任务，结果显示两者在创意变形效果上均不及 Claude Fable 5.2 和 Gemini 4 Carbon。社区反馈褒贬不一，Astra 6.2 在多项基准上未超越 Fable 5.2，且有用户抱怨其沟通风格令人困惑，例如在长时间任务中会突然询问无关的内部实现细节。", "highlights": ["Astra 缓存价格大幅降至 $0.40/百万，利好长时 agent 会话", "两款模型在 Yonkers 机甲动画测试中均不及 Claude Fable 5.2 和 Gemini 4 Carbon", "社区反馈 Astra 6.2 在长任务中会提出用户无法理解的内部实现问题"], "badge": null, "title": "GPT‑6.2 Astra and GPT‑6.2 Sol", "url": "https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/", "author": "Simon Willison", "published_at": "2026-11-17T22:38:52", "source_name": "Simon Willison", "source_type": "rss"}, {"id": 375, "category": "行业与政策", "title_zh": "OpenAI 与智利政府合作推进负责任的人工智能应用", "summary": "OpenAI 宣布与智利政府建立合作伙伴关系，旨在支持智利负责任地采用人工智能技术，提升公共部门的相关技能，并帮助当地初创企业开发人工智能应用。该合作体现了 OpenAI 在拉美地区推动 AI 普及与治理的进一步布局，重点包括公共部门能力建设和本土创新生态培育。", "highlights": ["OpenAI 与智利政府正式建立合作伙伴关系", "合作聚焦公共部门 AI 技能建设", "支持智利本地初创企业开发 AI 应用"], "badge": null, "title": "Introducing OpenAI for Chile", "url": "https://openai.com/index/introducing-openai-for-chile", "author": "OpenAI Blog", "published_at": "2026-11-17T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 376, "category": "行业与政策", "title_zh": "OpenAI 与北约合作强化盟军网络防御", "summary": "OpenAI 发布博客文章，介绍其与北约及盟国网络机构合作，利用人工智能技术协助可信防御方发现系统漏洞、测试修复方案并保护关键基础设施。文章强调该合作旨在提升网络防御能力，帮助安全团队更高效地识别威胁和加固系统，体现了 AI 在国家安全与公共部门网络安全领域的应用拓展。具体合作细节、技术手段及实施范围在公开内容中披露有限，需进一步补充。", "highlights": ["OpenAI 与北约及盟国网络机构开展合作", "聚焦利用 AI 辅助漏洞发现与修复测试", "体现 AI 在国家安全网络安全领域的应用"], "badge": null, "title": "Strengthening NATO and allied cyber defenses with AI", "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai", "author": "OpenAI Blog", "published_at": "2026-11-17T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 377, "category": "产品与工具", "title_zh": "Astra for Law 在法律智能领域领先", "summary": "OpenAI 博客宣布，Astra for Law 在一次覆盖 24 个法律领域的发布评估中排名第一。该产品面向法律行业，旨在提供法律智能能力。目前，所有 ChatGPT Enterprise 客户均可申请访问。此消息表明 OpenAI 正在将企业级 AI 能力进一步拓展至法律垂直领域，但博客正文仅提供了简要信息，具体评估标准、功能细节及与其他产品的对比尚未披露，需人工补充更多内容。", "highlights": ["Astra for Law 在 24 个法律领域的评估中排名第一", "所有 ChatGPT Enterprise 客户现可申请访问", "OpenAI 进一步拓展法律垂直领域的企业级 AI 应用"], "badge": null, "title": "Astra for Law leads in legal intelligence", "url": "https://openai.com/index/astra-law-6-2", "author": "OpenAI Blog", "published_at": "2026-11-17T00:00:00", "source_name": "OpenAI Blog", "source_type": "rss"}, {"id": 378, "category": "观点与评论", "title_zh": "谁该拥有AI的发现？", "summary": "视频简介仅提及 Vlad Tenev 对 AI 发现归属问题的看法，认为由 OpenAI 或 Anthropic 等少数公司拥有所有 AI 发现“有点反乌托邦”。由于未获取到字幕，无法了解其完整论证过程与具体观点细节，需人工补充。", "highlights": ["Vlad Tenev 认为少数公司拥有所有 AI 发现是反乌托邦的", "涉及 AI 发现的知识产权归属问题"], "badge": null, "title": "Who Should Own AI’s Discoveries?", "url": "https://www.youtube.com/shorts/H0Eb08kxYuY", "author": "No Priors: AI, Machine Learning, Tech, & Startups", "published_at": "2026-11-16T21:29:48", "source_name": "No Priors: AI, Machine Learning, Tech, & Startups", "source_type": "youtube"}, {"id": 379, "category": "工程与实践", "title_zh": "LLM 0.37.3", "summary": "Simon Willison 发布了 LLM 工具 0.37.3 版本，这是一个 bug 修复版本，主要解决最新 Homebrew 软件包带来的兼容性问题。Homebrew 现在搭载 SQLite 3.54.1，该版本修复了一个 bug，导致 LLM 的日志记录代码出现异常。具体来说，在 SQLite 3.54.0 中，查询 select json_object('a', (select json_array(1))) 返回 {\"a\":[1]}，而在 3.54.1 中返回 {\"a\":\"[1]\"}。D. Richard Hipp 解释称这是正确的 bug 修复，因为根据文档，(SELECT json_array(...)) 返回的是 SQL 文本而非 JSON。解决方法是在查询中使用 json() 函数进行包装。", "highlights": ["LLM 0.37.3 修复了与 SQLite 3.54.1 的兼容性问题", "SQLite 3.54.1 修复了 json_object 处理子查询 JSON 的 bug，导致行为变化", "提供了使用 json() 函数包装的解决方案"], "badge": null, "title": "llm 0.37.3", "url": "https://simonwillison.net/2026/Nov/16/llm/", "author": "Simon Willison", "published_at": "2026-11-16T23:57:26", "source_name": "Simon Willison", "source_type": "rss"}]};</script>
+  <script>
+(function () {
+  const DATA = window.__ISSUE_DATA__;
+  const state = { viewMode: 'category', filter: 'all' };
+
+  function itemPublishedAt(item) {
+    const t = Date.parse(item.published_at);
+    return Number.isNaN(t) ? 0 : t;
+  }
+
+  function sortItemsByTimeDesc(items) {
+    return [...items].sort((a, b) => itemPublishedAt(b) - itemPublishedAt(a));
+  }
+
+  function groupItemsByCategory(items) {
+    const map = new Map();
+    for (const item of items) {
+      const cat = (item.category || '').trim() || '未分类';
+      if (!map.has(cat)) map.set(cat, []);
+      map.get(cat).push(item);
+    }
+    return [...map.entries()]
+      .map(([category, groupItems]) => ({ category, items: sortItemsByTimeDesc(groupItems) }))
+      .sort((a, b) => b.items.length - a.items.length || a.category.localeCompare(b.category, 'zh-CN'));
+  }
+
+  function groupItemsByAuthor(items) {
+    const map = new Map();
+    for (const item of items) {
+      const author = (item.author || '').trim() || '未知作者';
+      if (!map.has(author)) map.set(author, []);
+      map.get(author).push(item);
+    }
+    return [...map.entries()]
+      .map(([category, groupItems]) => ({ category, items: sortItemsByTimeDesc(groupItems) }))
+      .sort((a, b) => {
+        const latestA = Math.max(...a.items.map(itemPublishedAt));
+        const latestB = Math.max(...b.items.map(itemPublishedAt));
+        return latestB - latestA || a.category.localeCompare(b.category, 'zh-CN');
+      });
+  }
+
+  function sectionIdForView(mode, key) {
+    const prefix = mode === 'author' ? 'review-author-' : 'review-cat-';
+    return prefix + encodeURIComponent(key);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatRange(since, until) {
+    if (!since || !until) return '';
+    const fmt = (iso) => {
+      const d = new Date(iso);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}.${m}.${day}`;
+    };
+    const end = new Date(until);
+    end.setDate(end.getDate() - 1);
+    return `${fmt(since)} — ${fmt(end.toISOString())}`;
+  }
+
+  function formatDate(iso) {
+    try {
+      return new Date(iso).toLocaleDateString('zh-CN');
+    } catch {
+      return iso;
+    }
+  }
+
+  function sourceIcon(type) {
+    const normalized = (type || 'unknown').toLowerCase();
+    const cls = ['rss', 'youtube'].includes(normalized) ? normalized : 'unknown';
+    const paths = {
+      rss: '<path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82 4 16.64 5 15.64 6.18 15.64zM4 4.44A15.9 15.9 0 0 1 19.56 20h-2.83A13.07 13.07 0 0 0 4 7.27V4.44zm0 5.66a9.25 9.25 0 0 1 9.25 9.25h-2.83A6.42 6.42 0 0 0 4 12.93v-2.83z"/>',
+      youtube: '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/>',
+      unknown: '<path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+    };
+    const size = 11;
+    const svg = cls === 'unknown'
+      ? `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${paths.unknown}</svg>`
+      : `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${paths[cls]}</svg>`;
+    return `<span class="source-type-icon source-type-icon--${cls}"><span class="source-type-icon__glyph">${svg}</span></span>`;
+  }
+
+  function renderTitle(title, titleZh) {
+    const en = (title || '').trim();
+    const zh = (titleZh || '').trim();
+    if (zh && zh !== en) {
+      return `<span class="item-title"><span class="item-title__zh">${escapeHtml(zh)}</span><span class="item-title__en" lang="en">${escapeHtml(en)}</span></span>`;
+    }
+    return `<span class="item-title item-title--single">${escapeHtml(en)}</span>`;
+  }
+
+  function renderCard(item) {
+    const highlights = (item.highlights || []).length
+      ? `<div class="insight"><div class="insight-label">亮点</div><ul style="margin:0.5rem 0 0;padding-left:1.2rem;">${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul></div>`
+      : '';
+    const badge = item.badge ? `<span class="badge">${escapeHtml(item.badge)}</span>` : '';
+    return `<article class="card card--readonly">
+      <div class="card-head">
+        <h3>${sourceIcon(item.source_type)}${renderTitle(item.title, item.title_zh)}</h3>
+        ${badge}
+      </div>
+      <p class="card-summary">${escapeHtml(item.summary)}</p>
+      ${highlights}
+      <div class="meta">
+        <span>${escapeHtml(item.author || '—')} · ${escapeHtml(item.source_name)} · ${escapeHtml(formatDate(item.published_at))}</span>
+        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">原文</a>
+      </div>
+    </article>`;
+  }
+
+  function pickFilter(cat) {
+    state.filter = cat;
+    if (cat === 'all') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const el = document.getElementById(sectionIdForView(state.viewMode, cat));
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    render();
+  }
+
+  function setViewMode(mode) {
+    state.viewMode = mode;
+    state.filter = 'all';
+    render();
+  }
+
+  function render() {
+    const items = DATA.items || [];
+    const groups = state.viewMode === 'author' ? groupItemsByAuthor(items) : groupItemsByCategory(items);
+    const counts = Object.fromEntries(groups.map((g) => [g.category, g.items.length]));
+    const categories = groups.map((g) => g.category);
+    const visibleGroups = state.filter === 'all' ? groups : groups.filter((g) => g.category === state.filter);
+    const navLabel = state.viewMode === 'author' ? '作者导航' : '分类导航';
+    const jumpLabel = state.viewMode === 'author' ? '选择作者' : '选择分类';
+    const useScroll = categories.length > 4;
+
+    const navItems = categories.map((cat) => {
+      const active = state.filter === cat ? ' is-active' : '';
+      return `<button type="button" class="category-nav__item${active}" data-filter="${escapeHtml(cat)}"><span class="category-nav__label">${escapeHtml(cat)}</span><span class="category-nav__count">${counts[cat] ?? 0}</span></button>`;
+    }).join('');
+
+    const selectOptions = [`<option value="all"${state.filter === 'all' ? ' selected' : ''}>全部（${items.length}）</option>`]
+      .concat(categories.map((cat) => `<option value="${escapeHtml(cat)}"${state.filter === cat ? ' selected' : ''}>${escapeHtml(cat)}（${counts[cat] ?? 0}）</option>`))
+      .join('');
+
+    const sections = visibleGroups.length
+      ? visibleGroups.map((group) => `<section class="review-section" id="${sectionIdForView(state.viewMode, group.category)}"><div class="review-section__head"><h2 class="review-section__title">${escapeHtml(group.category)}</h2><span class="review-section__count">${group.items.length} 条</span></div><div class="review-section__rule"></div>${group.items.map(renderCard).join('')}</section>`).join('')
+      : '<p class="empty">该期暂无已发布条目。</p>';
+
+    const root = document.getElementById('app');
+    root.innerHTML = `
+      <div class="section-header review-page__toolbar">
+        <h1 style="margin:0;">AI 周刊 2026-W47</h1>
+        <span style="color:var(--text-muted);">${items.length} 条</span>
+      </div>
+      <header class="issue-masthead">
+        <p class="issue-masthead__label">ISSUE · ${escapeHtml(DATA.week_label)}</p>
+        ${DATA.range ? `<p class="issue-masthead__range">${escapeHtml(DATA.range)}</p>` : ''}
+      </header>
+      <div class="review-view-toggle" role="group" aria-label="列表视角">
+        <button type="button" class="review-view-toggle__btn${state.viewMode === 'category' ? ' is-active' : ''}" data-view="category">按分类</button>
+        <button type="button" class="review-view-toggle__btn${state.viewMode === 'author' ? ' is-active' : ''}" data-view="author">按作者</button>
+      </div>
+      <div class="category-nav-wrap">
+        <nav class="category-nav${useScroll ? ' category-nav--scroll' : ''}" aria-label="${navLabel}">
+          <button type="button" class="category-nav__item${state.filter === 'all' ? ' is-active' : ''}" data-filter="all">全部<span class="category-nav__count">${items.length}</span></button>
+          ${navItems}
+        </nav>
+        <label class="category-nav-select">
+          <span class="visually-hidden">跳转</span>
+          <select aria-label="${jumpLabel}">${selectOptions}</select>
+        </label>
+      </div>
+      <div id="sections">${sections}</div>`;
+
+    root.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => setViewMode(btn.getAttribute('data-view')));
+    });
+    root.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => pickFilter(btn.getAttribute('data-filter')));
+    });
+    const select = root.querySelector('.category-nav-select select');
+    select?.addEventListener('change', (e) => pickFilter(e.target.value));
+  }
+
+  DATA.range = formatRange(DATA.since, DATA.until);
+  render();
+})();
+</script>
+</body>
+</html>
