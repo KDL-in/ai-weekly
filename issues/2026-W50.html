@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 周刊 2026-W50</title>
+  <style>
+:root {
+  --bg-page: #faf9f6;
+  --bg-card: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-body: #333333;
+  --text-muted: #888888;
+  --border-strong: #1a1a1a;
+  --border-subtle: #e5e5e0;
+  --accent-red: #c53030;
+  --accent-red-bg: #fff5f5;
+  --accent-insight: #5a9ba5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'PingFang SC', Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text-body);
+  background: var(--bg-page);
+}
+a { color: var(--accent-insight); }
+.layout {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+h1, h2, h3 {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  color: var(--text-primary);
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--accent-red);
+}
+.card--readonly { border-left-color: var(--accent-insight); }
+.badge {
+  font-size: 0.75rem;
+  background: var(--accent-red-bg);
+  color: var(--accent-red);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.insight {
+  border-left: 3px solid var(--accent-insight);
+  padding-left: 1rem;
+  margin: 1rem 0;
+}
+.insight-label {
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--accent-insight);
+}
+.meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.75rem;
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.card-head h3 {
+  margin: 0;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.card-summary { margin-top: 0.75rem; line-height: 1.6; }
+.source-type-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.source-type-icon__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 6px;
+}
+.source-type-icon--rss .source-type-icon__glyph { background: #fff4e6; color: #c05621; }
+.source-type-icon--youtube .source-type-icon__glyph { background: #fff5f5; color: #c53030; }
+.source-type-icon--unknown .source-type-icon__glyph { background: #f0f4f8; color: var(--text-muted); }
+.item-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.item-title__zh {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.item-title__en {
+  font-family: Inter, 'PingFang SC', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.item-title--single {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.review-page__toolbar { margin-bottom: 0.5rem; }
+.review-view-toggle {
+  display: inline-flex;
+  margin: 0.75rem 0 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.review-view-toggle__btn {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  background: transparent;
+  font-family: Inter, 'PingFang SC', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.review-view-toggle__btn + .review-view-toggle__btn {
+  border-left: 1px solid var(--border-strong);
+}
+.review-view-toggle__btn.is-active {
+  background: var(--text-primary);
+  color: #fff;
+  font-weight: 500;
+}
+.review-view-toggle__btn:hover:not(.is-active) { background: #ebebea; }
+.issue-masthead {
+  text-align: center;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 0;
+}
+.issue-masthead__label {
+  margin: 0;
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.issue-masthead__range {
+  margin: 0.35rem 0 0;
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+.category-nav-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  background: #f5f5f3;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+.category-nav {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.category-nav--scroll { flex-wrap: nowrap; }
+.category-nav__item {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.85rem;
+  border: none;
+  background: transparent;
+  font-family: Inter, 'PingFang SC', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-body);
+  cursor: pointer;
+  white-space: nowrap;
+  border-right: 1px solid var(--border-subtle);
+}
+.category-nav__item:last-of-type { border-right: none; }
+.category-nav__item:hover { color: var(--text-primary); }
+.category-nav__item.is-active {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.category-nav__label {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.category-nav__count {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.category-nav-select {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+.category-nav-select select {
+  width: auto;
+  min-width: 8rem;
+  max-width: 14rem;
+  font-size: 0.8125rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  font: inherit;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.review-section { margin-bottom: 2rem; }
+.review-section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.25rem 0 0.5rem;
+}
+.review-section__title {
+  margin: 0;
+  font-family: Inter, 'PingFang SC', system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.review-section__count {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.review-section__rule {
+  height: 1px;
+  background: var(--border-strong);
+  margin-bottom: 0.75rem;
+}
+.empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 0;
+  font-size: 0.875rem;
+}
+.site-nav a { color: var(--text-muted); text-decoration: none; }
+.site-nav a:hover { color: var(--accent-insight); }
+.site-nav__brand {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  color: var(--text-primary) !important;
+  font-weight: 600;
+}
+.site-nav__links { display: flex; gap: 1rem; }
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <a class="site-nav__brand" href="../index.html">AI 周刊</a>
+  <div class="site-nav__links">
+    <a href="../index.html">全部期次</a>
+    <a href="../feed.xml">RSS</a>
+  </div>
+</nav>
+
+  <div class="layout review-page" id="app"></div>
+  <script>window.__ISSUE_DATA__ = {"week_label": "2026-W50", "range": "2026.12.07 — 2026.12.08", "items": [{"id": 1, "category": "标准与生态", "title_zh": "四家公司发起 Agent 上下文互通倡议", "title": "Interoperable Context", "url": "https://interoperable-context.org/letter", "author": "OpenAI、Notion、Microsoft、NVIDIA", "source_name": "联合公开信", "source_type": "web", "published_at": "2026-12-07", "summary": "OpenAI、Notion、Microsoft 和 NVIDIA 提议用通用格式与协议，让用户选择在不同 AI 工具之间共享知识库、技能、项目指令和产出。例如，团队切换代码 Agent 时，可以沿用同一份仓库指令。", "highlights": ["公开信列出 MCP、AGENTS.md、Agent Skills 和 Agent Plugins 作为现有基础。", "四家公司承诺扩大对互通标准的支持，具体产品接入时间尚未公布。"], "badge": null}, {"id": 2, "category": "开发者工具", "title_zh": "Google 与 Kaggle 开放 Agent 评测课程报名", "title": "Join Google and Kaggle’s new AI Evaluation Intensive", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/", "author": "Anant Nawalgaria、Frank Guan", "source_name": "Google 官方博客", "source_type": "web", "published_at": "2026-12-07", "summary": "Google 和 Kaggle 开放五天免费课程报名，面向已构建或部署 Agent、希望建立可重复评测的开发者。课程用公开 Kaggle 基准案例和动手练习讲解如何定义测试任务、度量表现并发现失败案例。", "highlights": ["课程安排在 2027 年 1 月 25–29 日。", "课程方法可用于不同模型、框架和技术栈。"], "badge": null}, {"id": 3, "category": "产品动态", "title_zh": "Meta Muse 登陆欧盟 iOS App Store", "title": "Meta’s Muse AI Agent App Now Available in the EU", "url": "https://www.macrumors.com/2026/12/07/meta-muse-ai-agent-ios-app-eu/", "author": "Tim Hardwick", "source_name": "MacRumors", "source_type": "web", "published_at": "2026-12-07T19:31:00+08:00", "summary": "MacRumors 报道，Meta 的个人 AI Agent Muse 已出现在欧盟 iOS App Store。此前 Muse 于 9 月在美国推出，并于 11 月 24 日进入英国。", "highlights": ["应用的分发范围进一步扩大。", "同系列 Muse Charm 穿戴设备仍仅在美国销售。"], "badge": null}, {"id": 4, "category": "研究观察", "title_zh": "DeepMind 澄清 Lean 论文形式化项目的差异说明", "title": "Formal Papers README clarification", "url": "https://github.com/google-deepmind/formal-papers/blob/5f21eec9435764e68c48865fc2afdb2717764574/README.md", "author": "Google DeepMind", "source_name": "Formal Papers 项目仓库", "source_type": "web", "published_at": "2026-12-08T01:15:29+08:00", "summary": "DeepMind 更新 Formal Papers 项目说明，提醒读者逐篇核对 AI 生成的 Lean 4 表达是否忠实于原论文。论文中的隐含约定和前提，以及翻译过程中的偏差，都可能造成差异。", "highlights": ["Lean 内核检查的是形式化命题在所用假设下能否成立。", "引用项目里的差异记录前，应对照原文核对定义、前提和命题。"], "badge": null}]};</script>
+  <script>
+(function () {
+  const DATA = window.__ISSUE_DATA__;
+  const state = { viewMode: 'category', filter: 'all' };
+
+  function itemPublishedAt(item) {
+    const t = Date.parse(item.published_at);
+    return Number.isNaN(t) ? 0 : t;
+  }
+
+  function sortItemsByTimeDesc(items) {
+    return [...items].sort((a, b) => itemPublishedAt(b) - itemPublishedAt(a));
+  }
+
+  function groupItemsByCategory(items) {
+    const map = new Map();
+    for (const item of items) {
+      const cat = (item.category || '').trim() || '未分类';
+      if (!map.has(cat)) map.set(cat, []);
+      map.get(cat).push(item);
+    }
+    return [...map.entries()]
+      .map(([category, groupItems]) => ({ category, items: sortItemsByTimeDesc(groupItems) }))
+      .sort((a, b) => b.items.length - a.items.length || a.category.localeCompare(b.category, 'zh-CN'));
+  }
+
+  function groupItemsByAuthor(items) {
+    const map = new Map();
+    for (const item of items) {
+      const author = (item.author || '').trim() || '未知作者';
+      if (!map.has(author)) map.set(author, []);
+      map.get(author).push(item);
+    }
+    return [...map.entries()]
+      .map(([category, groupItems]) => ({ category, items: sortItemsByTimeDesc(groupItems) }))
+      .sort((a, b) => {
+        const latestA = Math.max(...a.items.map(itemPublishedAt));
+        const latestB = Math.max(...b.items.map(itemPublishedAt));
+        return latestB - latestA || a.category.localeCompare(b.category, 'zh-CN');
+      });
+  }
+
+  function sectionIdForView(mode, key) {
+    const prefix = mode === 'author' ? 'review-author-' : 'review-cat-';
+    return prefix + encodeURIComponent(key);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatDate(iso) {
+    try {
+      return new Date(iso).toLocaleDateString('zh-CN');
+    } catch {
+      return iso;
+    }
+  }
+
+  function sourceIcon(type) {
+    const normalized = (type || 'unknown').toLowerCase();
+    const cls = ['rss', 'youtube'].includes(normalized) ? normalized : 'unknown';
+    const paths = {
+      rss: '<path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82 4 16.64 5 15.64 6.18 15.64zM4 4.44A15.9 15.9 0 0 1 19.56 20h-2.83A13.07 13.07 0 0 0 4 7.27V4.44zm0 5.66a9.25 9.25 0 0 1 9.25 9.25h-2.83A6.42 6.42 0 0 0 4 12.93v-2.83z"/>',
+      youtube: '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/>',
+      unknown: '<path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+    };
+    const size = 11;
+    const svg = cls === 'unknown'
+      ? `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${paths.unknown}</svg>`
+      : `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${paths[cls]}</svg>`;
+    return `<span class="source-type-icon source-type-icon--${cls}"><span class="source-type-icon__glyph">${svg}</span></span>`;
+  }
+
+  function renderTitle(title, titleZh) {
+    const en = (title || '').trim();
+    const zh = (titleZh || '').trim();
+    if (zh && zh !== en) {
+      return `<span class="item-title"><span class="item-title__zh">${escapeHtml(zh)}</span><span class="item-title__en" lang="en">${escapeHtml(en)}</span></span>`;
+    }
+    return `<span class="item-title item-title--single">${escapeHtml(en)}</span>`;
+  }
+
+  function renderCard(item) {
+    const highlights = (item.highlights || []).length
+      ? `<div class="insight"><div class="insight-label">亮点</div><ul style="margin:0.5rem 0 0;padding-left:1.2rem;">${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul></div>`
+      : '';
+    const badge = item.badge ? `<span class="badge">${escapeHtml(item.badge)}</span>` : '';
+    return `<article class="card card--readonly">
+      <div class="card-head">
+        <h3>${sourceIcon(item.source_type)}${renderTitle(item.title, item.title_zh)}</h3>
+        ${badge}
+      </div>
+      <p class="card-summary">${escapeHtml(item.summary)}</p>
+      ${highlights}
+      <div class="meta">
+        <span>${escapeHtml(item.author || '—')} · ${escapeHtml(item.source_name)} · ${escapeHtml(formatDate(item.published_at))}</span>
+        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">原文</a>
+      </div>
+    </article>`;
+  }
+
+  function pickFilter(cat) {
+    state.filter = cat;
+    if (cat === 'all') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const el = document.getElementById(sectionIdForView(state.viewMode, cat));
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    render();
+  }
+
+  function setViewMode(mode) {
+    state.viewMode = mode;
+    state.filter = 'all';
+    render();
+  }
+
+  function render() {
+    const items = DATA.items || [];
+    const groups = state.viewMode === 'author' ? groupItemsByAuthor(items) : groupItemsByCategory(items);
+    const counts = Object.fromEntries(groups.map((g) => [g.category, g.items.length]));
+    const categories = groups.map((g) => g.category);
+    const visibleGroups = state.filter === 'all' ? groups : groups.filter((g) => g.category === state.filter);
+    const navLabel = state.viewMode === 'author' ? '作者导航' : '分类导航';
+    const jumpLabel = state.viewMode === 'author' ? '选择作者' : '选择分类';
+    const useScroll = categories.length > 4;
+
+    const navItems = categories.map((cat) => {
+      const active = state.filter === cat ? ' is-active' : '';
+      return `<button type="button" class="category-nav__item${active}" data-filter="${escapeHtml(cat)}"><span class="category-nav__label">${escapeHtml(cat)}</span><span class="category-nav__count">${counts[cat] ?? 0}</span></button>`;
+    }).join('');
+
+    const selectOptions = [`<option value="all"${state.filter === 'all' ? ' selected' : ''}>全部（${items.length}）</option>`]
+      .concat(categories.map((cat) => `<option value="${escapeHtml(cat)}"${state.filter === cat ? ' selected' : ''}>${escapeHtml(cat)}（${counts[cat] ?? 0}）</option>`))
+      .join('');
+
+    const sections = visibleGroups.length
+      ? visibleGroups.map((group) => `<section class="review-section" id="${sectionIdForView(state.viewMode, group.category)}"><div class="review-section__head"><h2 class="review-section__title">${escapeHtml(group.category)}</h2><span class="review-section__count">${group.items.length} 条</span></div><div class="review-section__rule"></div>${group.items.map(renderCard).join('')}</section>`).join('')
+      : '<p class="empty">该期暂无已发布条目。</p>';
+
+    const root = document.getElementById('app');
+    root.innerHTML = `
+      <div class="section-header review-page__toolbar">
+        <h1 style="margin:0;">AI 周刊 2026-W50</h1>
+        <span style="color:var(--text-muted);">${items.length} 条</span>
+      </div>
+      <header class="issue-masthead">
+        <p class="issue-masthead__label">ISSUE · ${escapeHtml(DATA.week_label)}</p>
+        ${DATA.range ? `<p class="issue-masthead__range">${escapeHtml(DATA.range)}</p>` : ''}
+        <p>截至 12 月 8 日。本期关注 Agent 如何带着已有知识和指令换工具，团队如何评测 Agent，以及机器检查过的论文形式化结果该怎样解读。</p>
+      </header>
+      <div class="review-view-toggle" role="group" aria-label="列表视角">
+        <button type="button" class="review-view-toggle__btn${state.viewMode === 'category' ? ' is-active' : ''}" data-view="category">按分类</button>
+        <button type="button" class="review-view-toggle__btn${state.viewMode === 'author' ? ' is-active' : ''}" data-view="author">按作者</button>
+      </div>
+      <div class="category-nav-wrap">
+        <nav class="category-nav${useScroll ? ' category-nav--scroll' : ''}" aria-label="${navLabel}">
+          <button type="button" class="category-nav__item${state.filter === 'all' ? ' is-active' : ''}" data-filter="all">全部<span class="category-nav__count">${items.length}</span></button>
+          ${navItems}
+        </nav>
+        <label class="category-nav-select">
+          <span class="visually-hidden">跳转</span>
+          <select aria-label="${jumpLabel}">${selectOptions}</select>
+        </label>
+      </div>
+      <div id="sections">${sections}</div>`;
+
+    root.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => setViewMode(btn.getAttribute('data-view')));
+    });
+    root.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => pickFilter(btn.getAttribute('data-filter')));
+    });
+    const select = root.querySelector('.category-nav-select select');
+    select?.addEventListener('change', (e) => pickFilter(e.target.value));
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
